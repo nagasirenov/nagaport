@@ -151,6 +151,9 @@ public class AuxButtonPacket implements IMessage {
 					base.handleButtonPacket(m.value, m.id);
 				}
 
+				// Most branches above toggle saved fields without marking the chunk, so autosave skipped them.
+				if(te != null) p.world.markChunkDirty(te.getPos(), te);
+
 				//why make new packets when you can just abuse and uglify the existing ones?
 				if(te == null && m.value == 999) {
 
