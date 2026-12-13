@@ -35,3 +35,16 @@
 
 # JVM heap dumps (OutOfMemoryError)
 *.hprof
+
+# Local development scratch files; already-tracked historical records stay tracked.
+/.agents/
+/appliedenergistics2-rv6-stable-7.jar
+/crop_center.png
+/net/
+/scratch_forge/
+/*.log
+/porting/*.log
+/porting/__pycache__/
+/porting/tools/__pycache__/
+/porting/checkpoint*/
+/porting/backup*/

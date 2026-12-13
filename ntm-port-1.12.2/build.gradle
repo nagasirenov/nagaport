@@ -32,8 +32,17 @@ if (!ae2LocalJar.isFile()) {
 
 repositories {
 	maven { url = uri('.local-dependencies/maven') }
+	// Resolve legacy Forge/MCP and CodeChicken artifacts at their publishers first.
+	maven { url = 'https://maven.minecraftforge.net/' }
+	maven { url = 'https://maven.covers1624.net/' }
 	maven { url = 'https://modmaven.dev/' }
 	maven { url = 'https://maven.cil.li/' }
+}
+
+// NEI uses dynamic transitive CCL and JEI versions. Pin the versions
+// used by this port so Gradle does not query unrelated repositories for metadata.
+configurations.all {
+	resolutionStrategy.force 'codechicken:CodeChickenLib:1.12.2-3.2.3.358', 'mezz.jei:jei_1.12.2:4.12.0.216'
 }
 
 dependencies {
